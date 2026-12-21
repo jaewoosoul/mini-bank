@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: mini-bank
+
+  # [임시] MySQL을 붙이기 전까지 DB 관련 자동 설정을 끈다.
+  # MySQL 연결 시 이 autoconfigure 블록을 통째로 지우고 datasource 설정을 넣는다.
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
