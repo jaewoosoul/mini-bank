@@ -26,6 +26,10 @@ dependencies {
 
     // JUnit 5, AssertJ, Mockito, Spring Test가 함께 들어온다.
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // 테스트할 때 실제 MySQL을 Docker 컨테이너로 띄운다.
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:mysql'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

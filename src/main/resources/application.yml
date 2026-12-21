@@ -2,10 +2,17 @@ spring:
   application:
     name: mini-bank
 
-  # [임시] MySQL을 붙이기 전까지 DB 관련 자동 설정을 끈다.
-  # MySQL 연결 시 이 autoconfigure 블록을 통째로 지우고 datasource 설정을 넣는다.
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
-      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+  # 프로젝트 루트의 .env를 설정 파일로 읽는다. 파일이 없어도(optional) 오류가 나지 않는다.
+  # 운영에서는 .env 대신 실제 환경변수로 같은 이름의 값을 넣는다.
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:mysql://localhost:${DB_PORT:3306}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      # 테이블은 DDL로 직접 만든다. JPA는 생성·변경하지 않고, 엔티티와 테이블이 맞는지만 검사한다.
+      ddl-auto: validate
